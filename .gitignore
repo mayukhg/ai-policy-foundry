@@ -182,3 +182,4 @@ backend/evaluation-results/
 
 # Eval scorecards written by CI
 backend/reports-ci/
+dist-standalone/

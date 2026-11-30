@@ -26,6 +26,17 @@ Policy generation no longer stuffs full manuals into LLM prompts. A **determinis
 
 Open the HTML files in any browser (no backend required). The MP4 is video-only—captions are hard-burned into the frames. Demo folder notes: [mockups/demo/README.md](./mockups/demo/README.md).
 
+### 📦 Standalone single-file app
+
+**[standalone/ai-policy-foundry-standalone.html](./standalone/ai-policy-foundry-standalone.html)** is the full React app built into one HTML file (JS, CSS and images inlined). Open it in any modern browser. It needs no server and no install.
+
+- Includes all four views: Executive Pitch, Dashboard, Policy Generator and Threat Intelligence.
+- The backend API runs inside the browser (`src/standalone/mockApi.ts`), seeded from the same synthetic fixtures as the backend (`backend/src/fixtures`). It covers PDF/DOCX upload and extraction, baseline and delta ChangePackage extraction, policy generation with the pipeline, compliance, risk and Rego views, submit/approve/reject review, feedback, PDF export, live dashboard counts and activity, and threat → create-or-tweak policy decisions.
+- Data is saved in your browser's localStorage. Use **Reset demo data** in the floating *Standalone* panel to clear it.
+- Optional live LLM: put an OpenRouter API key in the *Standalone* panel and policy text is written by the model, using the backend's system prompt. With no key, the deterministic template is used, as in the backend's demo mode.
+
+Rebuild with `npm run build:standalone`.
+
 ### 📡 Evaluation framework & Arize Phoenix
 
 We run **dataset-driven evals** (extraction correctness, control grounding, threat create-vs-tweak) with optional live LLM calls, and export spans to Phoenix for observability.
