@@ -30,7 +30,7 @@ Open the HTML files in any browser (no backend required). The MP4 is video-only�
 
 **[standalone/ai-policy-foundry-standalone.html](./standalone/ai-policy-foundry-standalone.html)** is the full React app built into one HTML file (JS, CSS and images inlined). Open it in any modern browser. It needs no server and no install.
 
-- Includes all four views: Executive Pitch, Dashboard, Policy Generator and Threat Intelligence.
+- Opens on the Policy Generator; includes Dashboard, Threat Intelligence and an Overview page.
 - The backend API runs inside the browser (`src/standalone/mockApi.ts`), seeded from the same synthetic fixtures as the backend (`backend/src/fixtures`). It covers PDF/DOCX upload and extraction, baseline and delta ChangePackage extraction, policy generation with the pipeline, compliance, risk and Rego views, submit/approve/reject review, feedback, PDF export, live dashboard counts and activity, and threat → create-or-tweak policy decisions.
 - Data is saved in your browser's localStorage. Use **Reset demo data** in the floating *Standalone* panel to clear it.
 - Optional live LLM: put an OpenRouter API key in the *Standalone* panel and policy text is written by the model, using the backend's system prompt. With no key, the deterministic template is used, as in the backend's demo mode.
@@ -278,7 +278,7 @@ npm run dev
 4. Generate policy with contextual controls (2 minutes)
 5. Review and minor edits (15 minutes)
 6. Export and finalize (1 minute)
-- **Total: ~20 minutes (70% time savings)**
+- **Total: ~20 minutes**
 
 **Result**: 
 - Policy accurately reflects organizational controls
@@ -289,17 +289,14 @@ npm run dev
 ## 📊 Business Impact
 
 ### Key Metrics
-- **70% faster** policy generation (24 hours vs. 2-6 weeks)
-- **95%+ policy accuracy** with contextual document ingestion (vs. 60-70% generic templates)
-- **94%+ compliance** coverage vs. 60-75% manual
-- **$2.4M annual savings** with 246% ROI
-- **99.7% threat coverage** vs. current gaps
-- **Real-time monitoring** and proactive response
+- **Policy review cycle cut from 1–3 weeks to 30 minutes**
+- **95%+ policy accuracy** when grounded in the organisation's own risk/control documents (vs. ~65% ungrounded; manual coverage 60–75%)
+- **$2.4M annual savings** from automating policy authoring and review
+- **Per-clause traceability** back to the source control, for audit
 
 ### 🆕 Document Ingestion Benefits
 
 #### Time Savings
-- **70% reduction** in policy generation time when using organizational documents
 - **Minutes instead of days** to create tailored policies from risk/control documentation
 - **Eliminates manual copy-paste** errors and formatting work
 
@@ -319,13 +316,6 @@ npm run dev
 - **Inline editing** for quick adjustments before finalizing
 - **Multiple export options** (PDF, DOCX, clipboard) for different workflows
 
-### ROI Analysis
-- **Payback Period**: 4.9 months
-- **12-Month ROI**: 246%
-- **3-Year NPV**: $5.8M
-- **Risk Avoidance**: $10M+ (prevented security incidents)
-- **🆕 Document Ingestion ROI**: Additional 30-40% time savings for compliance teams
-
 ## 📁 Project Structure
 
 ```
@@ -335,7 +325,7 @@ ai-policy-foundry/
 │   │   ├── Dashboard.tsx        # Main dashboard
 │   │   ├── PolicyGenerator.tsx  # Policy generation interface
 │   │   ├── ThreatIntelligence.tsx # Threat monitoring
-│   │   └── ExecutivePitch.tsx   # Business case presentation
+│   │   └── Overview.tsx         # Product overview (figures match the portfolio card)
 │   ├── pages/                   # Page components
 │   ├── hooks/                   # Custom React hooks
 │   └── lib/                     # Utility functions
@@ -363,7 +353,6 @@ ai-policy-foundry/
 ├── TARGETED_EXTRACTION_PIPELINE.md  # 🆕 Two-phase extraction architecture
 ├── EVAL_FRAMEWORK.md                # 🆕 Why/what/benefits of Phoenix eval suites
 ├── PHOENIX_OBSERVABILITY.md         # 🆕 Tracing + Phoenix ops
-├── EXECUTIVE_PITCH.md               # Business case document
 ├── IMPLEMENTATION_SUMMARY.md        # Technical implementation details
 └── README.md                        # This file
 ```

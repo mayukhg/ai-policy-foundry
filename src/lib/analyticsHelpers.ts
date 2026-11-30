@@ -47,7 +47,7 @@ export function mapDashboardSection(
   | 'audit'
   | 'settings' {
   switch (page) {
-    case 'executive':
+    case 'overview':
     case 'dashboard':
       return 'overview';
     case 'generator':

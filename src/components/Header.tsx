@@ -1,6 +1,6 @@
-import { Shield, Menu, Bell, User } from "lucide-react";
+import { Shield, Menu, Bell, User, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.svg";
 
 interface HeaderProps {
   currentPage: string;
@@ -9,10 +9,10 @@ interface HeaderProps {
 
 export const Header = ({ currentPage, onNavigate }: HeaderProps) => {
   const navItems = [
-    { id: "executive", label: "Executive Pitch", icon: Shield },
-    { id: "dashboard", label: "Dashboard", icon: Menu },
     { id: "generator", label: "Policy Generator", icon: Shield },
+    { id: "dashboard", label: "Dashboard", icon: Menu },
     { id: "threat-intel", label: "Threat Intelligence", icon: Bell },
+    { id: "overview", label: "Overview", icon: Info },
   ];
 
   return (
@@ -22,9 +22,6 @@ export const Header = ({ currentPage, onNavigate }: HeaderProps) => {
           <div className="flex items-center space-x-3">
             <img src={logo} alt="AI Policy Foundry" className="w-8 h-8" />
             <h1 className="text-xl font-bold text-foreground">AI Policy Foundry</h1>
-            <span className="px-2 py-1 bg-primary/20 text-primary text-xs rounded-full font-medium">
-              BP Cloud Security
-            </span>
           </div>
           
           <nav className="hidden md:flex items-center space-x-1">

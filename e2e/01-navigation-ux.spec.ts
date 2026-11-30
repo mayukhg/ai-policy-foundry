@@ -6,11 +6,12 @@ test.describe('Navigation & shell UX', () => {
     const errors = await collectConsoleErrors(page);
     await gotoApp(page);
 
-    await expect(page.getByRole('button', { name: 'Executive Pitch' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Overview' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Dashboard' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Policy Generator' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Threat Intelligence' })).toBeVisible();
-    await expect(page.getByText('BP Cloud Security')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'AI-Powered Policy Generator' })).toBeVisible();
+    await expect(page.getByText(/\bBP\b/)).toHaveCount(0);
 
     const fatal = errors.filter(
       (e) => e.includes('Objects are not valid as a React child') || e.includes('Minified React error')
@@ -25,7 +26,7 @@ test.describe('Navigation & shell UX', () => {
       'Dashboard',
       'Policy Generator',
       'Threat Intelligence',
-      'Executive Pitch',
+      'Overview',
     ]) {
       await navigateTo(page, label);
       await page.waitForTimeout(800);
