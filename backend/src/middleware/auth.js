@@ -93,7 +93,7 @@ export const mockAuthMiddleware = (req, res, next) => {
   // In development, create a mock user
   req.user = {
     id: 'mock-user-id',
-    email: 'admin@bp.com',
+    email: 'admin@example.com',
     role: 'admin',
     permissions: ['read', 'write', 'delete', 'admin']
   };

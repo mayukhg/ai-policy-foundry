@@ -82,7 +82,7 @@ ${this.rows
 ## Workflow coverage
 
 - Navigation / shell UX (header, page switch, no blank crash)
-- Executive Pitch content & CTAs
+- Overview figures match the portfolio card
 - Dashboard live API stats, agents, policies, alerts
 - Policy Generator form UX, generate (OpenRouter), pipeline/Rego/review controls
 - Threat Intelligence list, feeds tab, policy-decision action

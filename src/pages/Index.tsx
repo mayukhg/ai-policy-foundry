@@ -1,6 +1,6 @@
 import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { Header } from "@/components/Header";
-import { ExecutivePitch } from "@/components/ExecutivePitch";
+import { Overview } from "@/components/Overview";
 import { Dashboard } from "@/components/Dashboard";
 import { PolicyGenerator } from "@/components/PolicyGenerator";
 import { ThreatIntelligence } from "@/components/ThreatIntelligence";
@@ -41,7 +41,7 @@ class PageErrorBoundary extends Component<
 }
 
 const Index = () => {
-  const [currentPage, setCurrentPage] = useState("executive");
+  const [currentPage, setCurrentPage] = useState("generator");
 
   useEffect(() => {
     trackEvent("foundry_dashboard_viewed", {
@@ -56,16 +56,16 @@ const Index = () => {
 
   const renderPage = () => {
     switch (currentPage) {
-      case "executive":
-        return <ExecutivePitch />;
       case "dashboard":
         return <Dashboard />;
       case "generator":
         return <PolicyGenerator />;
       case "threat-intel":
         return <ThreatIntelligence />;
+      case "overview":
+        return <Overview />;
       default:
-        return <ExecutivePitch />;
+        return <PolicyGenerator />;
     }
   };
 
